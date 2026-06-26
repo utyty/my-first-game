@@ -1,0 +1,20 @@
+# Godot 4 .gitignore
+.godot/
+export_presets.cfg
+
+# Exports
+*.apk
+*.aab
+*.ipa
+*.exe
+*.dmg
+*.zip
+*.html
+*.js
+*.wasm
+*.pck
+*.xz
+
+# OS
+.DS_Store
+Thumbs.db
