@@ -1,0 +1,146 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/sticky_note.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/hiding_spot.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/room2_bg.png" id="6"]
+[ext_resource type="Script" path="res://scripts/note_visual.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/room_transition.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/room_base.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/feeding_slot.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/press_button.gd" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/entity1.tscn" id="14"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(1280, 24)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(24, 720)
+
+[sub_resource type="RectangleShape2D" id="3"]
+size = Vector2(160, 60)
+
+[sub_resource type="RectangleShape2D" id="4"]
+size = Vector2(44, 44)
+
+[node name="Room2" type="Node2D"]
+script = ExtResource("9")
+
+[node name="Transition" type="Node" parent="."]
+script = ExtResource("8")
+next_scene = "res://scenes/room3.tscn"
+next_room_name = "room3"
+prev_scene = "res://scenes/room1.tscn"
+prev_room_name = "room1"
+
+[node name="Background" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("1")
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(640, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+shape = SubResource("1")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(0, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("2")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1280, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("2")
+
+[node name="ContainmentTubeBlock" type="StaticBody2D" parent="."]
+position = Vector2(640, 580)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainmentTubeBlock"]
+shape = SubResource("3")
+
+[node name="FeedingSlot" type="Area2D" parent="."]
+position = Vector2(640, 656)
+script = ExtResource("10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FeedingSlot"]
+shape = SubResource("4")
+
+[node name="Panel" type="ColorRect" parent="FeedingSlot"]
+offset_left = -48.0
+offset_top = -50.0
+offset_right = 48.0
+offset_bottom = -18.0
+color = Color(0.05, 0.3, 0.12, 0.85)
+
+[node name="Label" type="Label" parent="FeedingSlot"]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = -20.0
+theme_override_font_sizes/font_size = 16
+text = "🧪 FEEDING SLOT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressButton" type="Area2D" parent="."]
+position = Vector2(980, 660)
+script = ExtResource("13")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PressButton"]
+shape = SubResource("4")
+
+[node name="FeedingProtocolNote" type="Area2D" parent="."]
+position = Vector2(120, 660)
+script = ExtResource("3")
+note_text = "EXPERIMENT 20654 — FEEDING PROTOCOL\n\nDeposit all 5 ingredients into the chamber slot.\nThen press the red button to begin.\n\nIngredients required:\n[ ] Edible Plushy\n[ ] Hamburger\n[ ] Growth Potion\n[ ] Good Potion\n[ ] Fighting Potion\n\nDO NOT press button before all ingredients are deposited.\n— Dr. Yates"
+note_id = "panel_note"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FeedingProtocolNote"]
+shape = SubResource("4")
+
+[node name="Visual" type="Node2D" parent="FeedingProtocolNote"]
+script = ExtResource("7")
+rotation_deg = -4.0
+
+[node name="StickyNote3" type="Area2D" parent="."]
+position = Vector2(900, 665)
+script = ExtResource("3")
+note_text = "I've been here six months.\nI've never seen the supervisor.\nThe specimen... it watches you.\n\nIf something goes wrong — run.\nDon't look back.\n\n— Dr. Yates"
+note_id = "note3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StickyNote3"]
+shape = SubResource("4")
+
+[node name="Visual" type="Node2D" parent="StickyNote3"]
+script = ExtResource("7")
+rotation_deg = -6.0
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(1080, 660)
+script = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("4")
+
+[node name="Entity1" parent="." instance=ExtResource("14")]
+position = Vector2(640, 660)
+patrol_left_x = 480.0
+patrol_right_x = 1150.0
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(160, 660)
+
+[node name="HUD" parent="." instance=ExtResource("2")]

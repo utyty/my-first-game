@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bhngwwx2o2taw"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(640, 20)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="3"]
+size = Vector2(150, 20)
+
+[node name="Main" type="Node2D" unique_id=1370729359]
+
+[node name="Player" parent="." unique_id=1340648359 instance=ExtResource("1")]
+position = Vector2(256, 174)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=958855125]
+position = Vector2(320, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1176177259]
+shape = SubResource("1")
+
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1705201122]
+offset_left = -320.0
+offset_top = -10.0
+offset_right = 320.0
+offset_bottom = 10.0
+color = Color(0.2, 0.6, 0.2, 1)
+
+[node name="Platform1" type="StaticBody2D" parent="." unique_id=183488723]
+position = Vector2(200, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=625029217]
+shape = SubResource("2")
+
+[node name="ColorRect" type="ColorRect" parent="Platform1" unique_id=2102723050]
+offset_left = -100.0
+offset_top = -10.0
+offset_right = 100.0
+offset_bottom = 10.0
+color = Color(0.5, 0.35, 0.1, 1)
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=1434458308]
+position = Vector2(450, 220)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=1839287471]
+shape = SubResource("3")
+
+[node name="ColorRect" type="ColorRect" parent="Platform2" unique_id=962132465]
+offset_left = -75.0
+offset_top = -10.0
+offset_right = 75.0
+offset_bottom = 10.0
+color = Color(0.5, 0.35, 0.1, 1)
